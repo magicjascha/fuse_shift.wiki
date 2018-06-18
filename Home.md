@@ -19,5 +19,10 @@ Both in update and create we create two instances of class Registration:
 1. The first one is the normal input data, which is validated, but not saved.
 2. The second one is the encrypted data, which is saved, but not validated.
 
+#### What should be encrypted?
+Everything, except...
+- the hashed_email column. Actually it is already another kind of encryption. We need it for reidentifying registrations.
+- the confirmed column. We need it to check, if a registration is confirmed (= email-adress is correct, and registered person is responding).
+
 ### Easy text changing for admins
 All user visible texts (emails, views,...) should be in config/locales/en.yml 
